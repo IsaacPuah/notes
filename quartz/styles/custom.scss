@@ -25,8 +25,8 @@ body {
 // --- Navigation column: grey from the window edge to the hairline -------------------------
 @media all and (width > 800px) {
   body {
-    // the page is centred at max 1500px; the nav column is its first 320px
-    --jtd-edge: max(320px, calc(50% - 430px));
+    // the page is centred at max 1500px; the nav column is its first 240px
+    --jtd-edge: max(240px, calc(50% - 510px));
     background: linear-gradient(
       to right,
       var(--jtd-side) 0,
@@ -144,3 +144,40 @@ article a, .backlinks a, .breadcrumb-element a { font-weight: 400; }
   &:hover { color: var(--secondary); }
   &.in-view { color: var(--dark); }
 }
+
+// --- A thinner nav column (240px instead of 320px), foldable with the book button ----------
+.page > #quartz-body {
+  @media all and ($desktop) {
+    grid-template-columns: 240px minmax(0, 1fr) 300px;
+  }
+  @media all and ($tablet) {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+}
+.sidebar.left .explorer { font-size: 0.92rem; }
+
+// Reader mode (the book button in the top bar) now folds the nav column away entirely
+// and lets the content take its space; the graph column stays.
+:root[reader-mode="on"] {
+  .page > #quartz-body {
+    @media all and ($desktop) {
+      grid-template-columns: 0 minmax(0, 1fr) 300px;
+    }
+    @media all and ($tablet) {
+      grid-template-columns: 0 minmax(0, 1fr);
+    }
+    & .sidebar.right { opacity: 1; }
+  }
+  @media all and (width > 800px) {
+    // keep the column in the grid (the content is placed after it) but at zero width
+    .sidebar.left {
+      visibility: hidden;
+      overflow: hidden;
+      padding: 0 !important;
+      opacity: 0;
+    }
+    body { background: var(--light); }
+    .page > #quartz-body > .center { padding-left: 2.5rem; }
+  }
+}
+.readermode { cursor: pointer; }
