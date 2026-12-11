@@ -98,9 +98,9 @@ Settings the supplied wrapper in `src/padframe.sv` uses after startup:
 | `pad[43:41]` | Unused | Driver and receiver disabled | Unused: 000 / 1 / 1 |
 | `reset_pad` | External active-low reset | Input through supplied reset circuitry | Dedicated position, not a GPIO row |
 
-**Finding pads in the layout (Q4, Q5)**: open with `cd build/par-rundir && ./generated-scripts/open_chip` (from the RDP desktop). GPIO instances are under `frame/gpio[...]`. `io/pin-map.yaml` gives each pad's physical site: **clock at `S3`, reset at `S2`** (lab page). The supplied `.io` file fixes pad, supply-cell and corner positions. Die and core boxes: `get_db current_design .bbox` and `get_db current_design .core_bbox`.  *(unverified)*
+**Finding pads in the layout**: open with `cd build/par-rundir && ./generated-scripts/open_chip` (from the RDP desktop). GPIO instances are under `frame/gpio[...]`. `io/pin-map.yaml` gives each pad's physical site: **clock at `S3`, reset at `S2`** (lab page). The supplied `.io` file fixes pad, supply-cell and corner positions. Die and core boxes: `get_db current_design .bbox` and `get_db current_design .core_bbox`.  *(unverified)*
 
-**Following a route (Q5)**: `pad[3]` carries `operands_bits_A[0]` (lab page), at instance `frame/gpio[3]`. Lab page method: select the pad's core-facing pin, read its net in the object properties, highlight that net, hide unrelated layers, and follow it to the first receiving core cell. "[[Synthesis (term)|Synthesis]] can rename nets or insert buffers, so use the database connections to follow the path." Console shortcut: `get_db {inst:frame/gpio[3]} .pins.name` lists the pad's pins.  *(unverified)*
+**Following a route**: `pad[3]` carries `operands_bits_A[0]` (lab page), at instance `frame/gpio[3]`. Lab page method: select the pad's core-facing pin, read its net in the object properties, highlight that net, hide unrelated layers, and follow it to the first receiving core cell. "[[Synthesis (term)|Synthesis]] can rename nets or insert buffers, so use the database connections to follow the path." Console shortcut: `get_db {inst:frame/gpio[3]} .pins.name` lists the pad's pins.  *(unverified)*
 
 > [!quote] My note
 > "this is the net name chip topframetielo. why woud it rename it if its still operand b it 0? i tseems to end at xlampn6vssio"
@@ -234,7 +234,7 @@ ESD is a sudden dump of static charge, for example from a person charged to kilo
 | **Stripes** (straps) | Wide wires on upper metal crossing the whole core at a fixed pitch; together they form the grid | Hatched vertical bars labeled VDD/VSS |
 | **Rails** | Thin wires on the lowest metal along the top and bottom of *every* cell row; cells touch them directly | Thin blue horizontal lines repeating every row |
 
-Rails are thin and long, so on their own they'd drop too much voltage ([[IR drop]]). Stripes cross over them every so often, connected by via stacks, so no cell is far from a low-resistance feed. A denser grid means more stripes: less IR drop, but more routing tracks used up (Q8b).  *(unverified)*
+Rails are thin and long, so on their own they'd drop too much voltage ([[IR drop]]). Stripes cross over them every so often, connected by via stacks, so no cell is far from a low-resistance feed. A denser grid means more stripes: less IR drop, but more routing tracks used up.  *(unverified)*
 
 ## DRC & LVS
 

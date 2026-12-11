@@ -23,7 +23,7 @@ aliases:
 ![[antenna.webp|340]]
 *[[Antenna effect|Antenna]] effect. Mid-fabrication, a long wire touches only the gate and collects charge until the thin oxide breaks down. A diode or a jumper to a higher layer fixes it.*
 
-Lab 3 Q6: some physical cells are missing from the rows; restore them with a [[Hammer]] hook.
+In Lab 3, some physical cells are missing from the rows; restore them with a [[Hammer]] hook.
 
 ---
 **Builds on:** [[Standard cells & SkyWater 130 nm]]

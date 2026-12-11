@@ -113,7 +113,7 @@ aliases:
 > *Example code is mine, not from the course; `illegal_bins`/`ignore_bins`/`[10:$]` syntax and the `(.*)` port shortcut are standard SystemVerilog but not shown on the course page  *(unverified)*. The course's own `bind` lists each port by name instead of `(.*)`.*
 >
 > > [!warning] Trap
-> > Check yourself: with the [[UVM (term)|UVM]] lab's default stimulus, would `c_rsp_stall` ever be hit? Look at the `c_stall` default in [[UVM]]. (Same idea as Q6.4.)
+> > Check yourself: with the [[UVM (term)|UVM]] lab's default stimulus, would `c_rsp_stall` ever be hit? Look at the `c_stall` default in [[UVM]].
 
 ## Open your coverage file: `bind`
 

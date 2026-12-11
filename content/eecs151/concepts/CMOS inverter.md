@@ -51,7 +51,7 @@ aliases:
 ![[invrules.webp|760]]
 *The 11 rules, numbered on the layout. Lecture 14 slide 6.*
 
-*Breaking any of these is a [[DRC]] violation, the same "zero DRCs" you needed in Lab 3 Q8.*
+*Breaking any of these is a [[DRC]] violation, the same "zero DRCs" you needed in Lab 3.*
 
 ## An n-channel MOS transistor
 

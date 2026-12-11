@@ -155,9 +155,6 @@ flowchart LR
 ![[protoassert.webp|700]]
 *Protocol [[assertion|assertions]], from the course page.*
 
-> [!warning] Trap
-> Q6.4 hint: `a_rsp_hold` only has something to check while the DUT is *waiting* for `result_rdy`. Compare that with the `c_stall` default below. ([[Coverage|Vacuous passes]].)
-
 ## SystemVerilog classes you need
 
 - **Handles:** "Assigning `q = p` does not copy the packet." Both handles point at one object.
