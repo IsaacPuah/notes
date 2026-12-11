@@ -1,0 +1,5 @@
+@use "./variables.scss" as *;
+
+// Match the portfolio: Garamond body a touch larger, mono for code only.
+body { font-size: 1.08rem; }
+article p, article li { line-height: 1.6; }
