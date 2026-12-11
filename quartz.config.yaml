@@ -8,35 +8,55 @@ configuration:
     - templates
     - .obsidian
   theme:
-    fontOrigin: googleFonts
+    fontOrigin: local
     cdnCaching: true
     typography:
-      header: EB Garamond
-      body: EB Garamond
-      code: JetBrains Mono
+      header: system-ui
+      body: system-ui
+      code: SFMono-Regular
     colors:
       lightMode:
-        light: "#f6f5f1"
-        lightgray: "#e3e1da"
-        gray: "#7a7a75"
-        darkgray: "#3a3a3a"
-        dark: "#141414"
-        secondary: "#2f4a5e"
-        tertiary: "#7a7a75"
-        highlight: rgba(20, 20, 20, 0.06)
-        textHighlight: "#f2e8a088"
+        light: "#ffffff"
+        lightgray: "#eeebee"
+        gray: "#959396"
+        darkgray: "#5c5962"
+        dark: "#27262b"
+        secondary: "#7253ed"
+        tertiary: "#5e41d0"
+        highlight: rgba(114, 83, 237, 0.08)
+        textHighlight: "#fff2a888"
       darkMode:
-        light: "#151514"
-        lightgray: "#33322f"
-        gray: "#8d8c86"
-        darkgray: "#d6d4cd"
-        dark: "#f1efe8"
-        secondary: "#9db6c8"
-        tertiary: "#8d8c86"
-        highlight: rgba(241, 239, 232, 0.07)
+        light: "#27262b"
+        lightgray: "#44434d"
+        gray: "#959396"
+        darkgray: "#e6e1e8"
+        dark: "#f5f6fa"
+        secondary: "#9d86f5"
+        tertiary: "#b8a8f8"
+        highlight: rgba(157, 134, 245, 0.12)
         textHighlight: "#b3aa0288"
 plugins:
   - source: "@quartz-community/note-properties"
     enabled: true
     options:
       hidePropertiesView: true
+  - source: "@quartz-community/search"
+    enabled: true
+    layout:
+      position: header
+      priority: 20
+      group: toolbar
+      groupOptions:
+        grow: true
+  - source: "@quartz-community/darkmode"
+    enabled: true
+    layout:
+      position: header
+      priority: 30
+      group: toolbar
+  - source: "@quartz-community/reader-mode"
+    enabled: true
+    layout:
+      position: header
+      priority: 35
+      group: toolbar

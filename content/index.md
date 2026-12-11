@@ -13,6 +13,8 @@ Study notes from my EECS classes at Berkeley, written in Obsidian and published 
 
 [[All labs - gotchas]] collects the mistakes that cost me time across all five.
 
+Each lab note opens with **Lab at a glance**, my summary of the official lab pages (goal, steps, commands, files to know), followed by my own notes from doing it.
+
 ## How these notes work
 
 - **Labs** list commands, gotchas and the concepts each lab used.

@@ -1,5 +1,146 @@
 @use "./variables.scss" as *;
 
-// Match the portfolio: Garamond body a touch larger, mono for code only.
-body { font-size: 1.08rem; }
-article p, article li { line-height: 1.6; }
+// Look and feel of the just-the-docs Jekyll theme: system fonts, a grey navigation
+// column with a hairline border, purple links, light headings, flat tables and callouts.
+// Quartz's graph, backlinks and hover previews stay as they are.
+
+:root {
+  --jtd-side: #f5f6fa;
+  --jtd-code-bg: #f5f6fa;
+  --headerFont: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bodyFont: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --codeFont: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+:root[saved-theme="dark"] {
+  --jtd-side: #1f1e23;
+  --jtd-code-bg: #302d36;
+}
+
+body {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--darkgray);
+}
+
+// --- Navigation column: grey from the window edge to the hairline -------------------------
+@media all and (width > 800px) {
+  body {
+    // the page is centred at max 1500px; the nav column is its first 320px
+    --jtd-edge: max(320px, calc(50% - 430px));
+    background: linear-gradient(
+      to right,
+      var(--jtd-side) 0,
+      var(--jtd-side) var(--jtd-edge),
+      var(--lightgray) var(--jtd-edge),
+      var(--lightgray) calc(var(--jtd-edge) + 1px),
+      var(--light) calc(var(--jtd-edge) + 1px)
+    );
+  }
+  .sidebar.left {
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+  }
+}
+
+.page-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+  a { color: var(--dark); }
+}
+
+// Explorer reads like just-the-docs' nav list
+.explorer {
+  .folder-container div > a, .folder-title, li > a {
+    color: var(--darkgray);
+    font-weight: 400;
+    font-size: 0.95rem;
+  }
+  li > a:hover, .folder-container div > a:hover { color: var(--secondary); }
+  li > a.active { color: var(--dark); font-weight: 600; }
+}
+
+// --- Top bar: search across the content column, like just-the-docs' header -----------------
+.page-header {
+  border-bottom: 1px solid var(--lightgray);
+  padding-bottom: 0.75rem;
+  margin-top: 1.5rem !important;
+}
+.search > .search-button {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  height: 2.5rem;
+  font-size: 0.95rem;
+  color: var(--gray);
+}
+
+// --- Type ---------------------------------------------------------------------------------
+h1, h2, h3, h4, h5, h6 { color: var(--dark); }
+article > h1, .article-title {
+  font-size: 2rem;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+article h2 { font-size: 1.5rem; font-weight: 400; margin-top: 2.2rem; }
+article h3 { font-size: 1.15rem; font-weight: 500; }
+article h4 {
+  font-size: 0.8rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--darkgray);
+}
+a, a.internal { color: var(--secondary); }
+a.internal {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+a.internal:hover { text-decoration: underline; }
+
+// --- Code -----------------------------------------------------------------------------------
+code {
+  background-color: var(--jtd-code-bg);
+  border: 1px solid var(--lightgray);
+  border-radius: 4px;
+  padding: 0.1em 0.25em;
+  font-size: 0.85em;
+}
+pre {
+  background-color: var(--jtd-code-bg) !important;
+  border: 1px solid var(--lightgray);
+  border-radius: 4px;
+  & > code { border: none; padding: 0.75rem 1rem; font-size: 0.85rem; }
+}
+
+// --- Tables: a white card with a soft shadow ------------------------------------------------
+.table-container > table, article table {
+  border-collapse: collapse;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 3px 10px rgba(0, 0, 0, 0.08);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  th, td {
+    border-bottom: 1px solid var(--lightgray);
+    border-left: 1px solid var(--lightgray);
+    padding: 0.5rem 0.75rem;
+  }
+  th { font-weight: 600; color: var(--dark); }
+  th:first-child, td:first-child { border-left: none; }
+}
+
+// --- Callouts: a coloured left bar on a light tint -----------------------------------------
+.callout {
+  border: none;
+  border-left: 4px solid var(--color, var(--secondary));
+  border-radius: 0 4px 4px 0;
+}
+
+// Links at text weight, as in just-the-docs; the contents list stays quiet
+article a, .backlinks a, .breadcrumb-element a { font-weight: 400; }
+.toc ul a, .toc a {
+  color: var(--darkgray);
+  font-weight: 400;
+  &:hover { color: var(--secondary); }
+  &.in-view { color: var(--dark); }
+}

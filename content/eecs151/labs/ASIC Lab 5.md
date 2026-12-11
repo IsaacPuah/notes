@@ -12,6 +12,29 @@ aliases:
 ---
 *Source: ASIC Lab 5 "From a GCD block to a chip": GCD coprocessor in a Sky130 padframe, simulated through the pads*
 
+## Lab at a glance
+
+> [!info] From the official lab
+> Summarized from the [course's Lab 5 pages](https://eecs151.org/asic/lab5/overview/). Commands and file names are as the course gives them; the wording is mine. Graded questions are on the course pages and aren't answered here.
+
+**Goal.** Turn the GCD coprocessor into a whole chip: widen it to 12 bits, put it inside a supplied Sky130 padframe, simulate it through the pads, place and route the chip, then trace its signal and power wiring and run [[DRC]] and [[LVS]] with Pegasus. After cloning, run `make setup` once to download the IO library views the starter uses.
+
+| Step | Do | Commands and files |
+| --- | --- | --- |
+| 1. Core | Copy in your GCD sources; check the source lists in `design.yml`, `chip.yml`, `sim-rtl.yml` and `sim-chip.yml`; set `W=12` in `src/gcd_core.sv`; add `check_one(a, b)` cases to `src/gcd_test_driver.sv` (equal, coprime, common factor both ways, a bit-11 case) | `make sim-core`, then `build/core/sim-rundir/sim.log` |
+| 2. Chip sim | Read `src/chip_top.sv`, `src/padframe.sv` and `src/chip_tb.sv` (GPIO cell `sky130_ef_io__gpiov2_pad_wrapped`); keep the supplied pad settings and reset sequence; add a stall test `check_one(12'd35, 12'd7, 5);` | `make sim-rtl`, then `build/sim-rundir/sim.log` and `chip.vcd` |
+| 3. PAR | Place and route the chip, then find the clock, reset and data pads | `make par`; `io/pin-map.yaml`; GPIOs under `frame/gpio[...]`; `placement.rpt`, `routing-drc.rpt`, `final-markers.rpt` |
+| 4. Power | Follow the supply nets from the power intent to the rows | `io/power.cpf`; `power-pins.tsv`, `power-vias.tsv`, `power-rows.tsv`; M1 rails, met2/met3 stripes and the vias between |
+| 5. DRC | Run Pegasus and understand one violation (no need to fix it) | `make drc`; `build/drc-rundir/chip_top.drc_results`; `bash build/drc-rundir/generated-scripts/view_drc` |
+| 6. LVS | Compare the layout with `chip_top.lvs.v` | `make lvs`; `build/lvs-rundir/chip_top.lvs_results.cls` (Run Result, Cell Match Summary). A mismatch is fine here, but the run must produce a report |
+
+Things to know going in:
+- The interface needs two W-bit operands, a W-bit result, four ready/valid signals, a clock and a reset. The frame has 44 GPIO sites plus one dedicated reset pad.
+- Supplies: VDD (core, 1.8 V), VDDIO (IO, 3.3 V), a separate VDDA for analog, and VSS.
+- Simulation checks the logic, DRC the geometry, LVS that the geometry is wired like the netlist. Passing one says nothing about the others.
+
+## My notes
+
 > [!quote] My notes
 > "what is automatic keyword?"
 >
@@ -36,7 +59,7 @@ aliases:
 > [!abstract] Core idea
 > Lab 5 wraps the working GCD coprocessor in a supplied Sky130 padframe and simulates it through the pads. The overview also says you will trace signal and power connections in [[Innovus]] and run [[DRC]] and [[LVS]] with Pegasus.
 
-## Signal pads & IO cells
+### Signal pads & IO cells
 
 *ASIC Lab 5 "From a GCD block to a chip" (your screenshot) · related: Lab 4 "Signoff & IO Cells"*
 
@@ -78,7 +101,7 @@ Settings the supplied wrapper in `src/padframe.sv` uses after startup:
 | Output | 110 | 0 | 1 | Core's OUT drives PAD; receiver disabled |
 | Unused | 000 | 1 | 1 | Driver and receiver disabled |
 
-## GCD pad map
+### GCD pad map
 
 > [!quote] My note
 > "directio at chip boundary is dtermined by the table just now with DM oe_n and inp_dis"
@@ -142,7 +165,7 @@ Rule of thumb: the **valid** that goes with data travels the same way as that da
 > [!warning] Trap
 > `OE_N` is **active-low**: the `_N` means 0 enables the driver. `INP_DIS` is active-high but it's a **disable**, so 1 turns the receiver off. In the Input row, both controls are set to "let the outside in": OE_N=1 releases the driver and INP_DIS=0 enables the receiver.
 
-## Enable vs release (tri-state)
+### Enable vs release (tri-state)
 
 > [!failure] ⚠ Tripped me up
 > Asked what "enable a driver" and "release the pad" mean. Releasing a pad doesn't drive it to 0. It disconnects the driver from the pad completely.
@@ -164,7 +187,7 @@ Why the release has to exist: PAD is one wire shared with the outside world. In 
 > [!warning] Trap
 > `Z` ≠ `0` ≠ `X`. Z means nobody is driving the wire. 0 means something is actively pulling it low. X means the simulator can't tell, often because of contention or an uninitialized value.
 
-## X vs Z
+### X vs Z
 
 > [!failure] ⚠ Tripped me up
 > Asked "what is x vs z unknown value." Only X means unknown. Z isn't unknown: it is a definite state meaning nobody is driving the wire.
@@ -205,7 +228,7 @@ Why the release has to exist: PAD is one wire shared with the outside world. In 
 > [!warning] Trap
 > `IN`/`OUT` are named from the **core's** point of view. `OUT` carries data from the core to the pad, even though the pad is an input pin on the cell.
 
-## Electrostatic discharge (ESD)
+### Electrostatic discharge (ESD)
 
 ESD is a sudden dump of static charge, for example from a person charged to kilovolts touching a pin. It arrives in nanoseconds, and a thin gate oxide is destroyed by a few volts beyond its limit.  *(unverified)* The IO cell's clamps steer that current into the rails instead of through the core. Core cells don't need clamps, because nothing outside the chip touches internal nodes.
 
@@ -222,7 +245,7 @@ ESD is a sudden dump of static charge, for example from a person charged to kilo
 > [!info] Connects to
 > [[Physical-only cells|antenna]]: the same failure (charge breaking a thin gate oxide) and the same fix (give the charge a diode path). Antenna damage happens during fabrication on long wires; ESD happens after packaging, through the pins.
 
-## Power delivery: ring → stripes → rails
+### Power delivery: ring → stripes → rails
 
 > [!quote] My note
 > "what are stripes vs power rail"
@@ -236,7 +259,7 @@ ESD is a sudden dump of static charge, for example from a person charged to kilo
 
 Rails are thin and long, so on their own they'd drop too much voltage ([[IR drop]]). Stripes cross over them every so often, connected by via stacks, so no cell is far from a low-resistance feed. A denser grid means more stripes: less IR drop, but more routing tracks used up.  *(unverified)*
 
-## DRC & LVS
+### DRC & LVS
 
 > [!abstract] Core idea
 > Three checks, three questions. Simulation asks "does it compute the right answer?" DRC asks "can the fab build these shapes?" LVS asks "are the built shapes wired the way the netlist says?" Passing one says nothing about the other two.
@@ -258,7 +281,7 @@ Rails are thin and long, so on their own they'd drop too much voltage ([[IR drop
 > [!warning] Trap
 > "Pass LVS, fail DRC" is possible and so is the reverse. A correctly connected but too-narrow wire passes LVS and fails DRC. Two wires touching (a short) can be perfectly legal geometry but fail LVS.
 
-## Drive on falling edges, sample on rising edges
+### Drive on falling edges, sample on rising edges
 
 > [!abstract] Core idea
 > The DUT's flops sample on the rising edge. If the testbench changes inputs on that same edge, simulation becomes a race. Changing them on the falling edge puts half a clock period of stable data on each side of the sampling edge.
@@ -282,7 +305,7 @@ This is the same convention as [[Testbenches]] (Lectures 6–7, Discussion 3) an
 
 In gate-level sim with [[SDF]] delays, the falling-edge drive gives each input path only T/2 to reach its flops. A failure there can be a testbench artifact.  *(unverified)*
 
-## Task vs function
+### Task vs function
 
 > [!failure] ⚠ Tripped me up
 > Asked "what is a task." The key difference is that a task can consume simulation time and a function can't.
@@ -298,7 +321,7 @@ In gate-level sim with [[SDF]] delays, the falling-edge drive gives each input p
 > [!warning] Trap
 > A task's `output` args are copied back to the caller **only when it returns**. A signal the DUT must see mid-task (val, rdy) has to be a module-scope variable, as in `gcd_test_driver`, or a `ref` arg. Otherwise the handshake deadlocks.  *(unverified)*
 
-## automatic vs static
+### automatic vs static
 
 > [!failure] ⚠ Tripped me up
 > Asked "what is automatic keyword?" What makes this hard to spot: tasks and functions inside a module are **static** by default, with one shared copy of their variables.
